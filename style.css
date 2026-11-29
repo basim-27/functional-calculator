@@ -1,0 +1,227 @@
+:root {
+    --bg-outer: #0d0d0d;
+    --bg-calc: #000000;
+    --btn-num: #333333;
+    --btn-num-active: #737373;
+    --btn-func: #a5a5a5;
+    --btn-func-active: #d9d9d9;
+    --btn-op: #ff9f0a;
+    --btn-op-active: #fbc78d;
+    --text-white: #ffffff;
+    --text-black: #000000;
+    --text-muted: #8e8e93;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-outer);
+    background-image: radial-gradient(circle at 50% 0%, #1c1c1e 0%, #000000 100%);
+    color: var(--text-white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.calculator {
+    background-color: var(--bg-calc);
+    width: 100%;
+    max-width: 375px;
+    border-radius: 44px;
+    padding: 24px 20px 18px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.display-container {
+    width: 100%;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 0 10px 18px;
+    overflow: hidden;
+}
+
+.expression {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    font-weight: 400;
+    min-height: 26px;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+    word-break: break-all;
+    text-align: right;
+}
+
+.display {
+    color: var(--text-white);
+    font-size: 4.2rem;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    text-align: right;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: font-size 0.12s ease;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    font-family: inherit;
+    font-size: 1.75rem;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:active {
+    transform: scale(0.94);
+}
+
+.btn-num {
+    background-color: var(--btn-num);
+    color: var(--text-white);
+}
+
+.btn-num:hover {
+    background-color: #454545;
+}
+
+.btn-num:active {
+    background-color: var(--btn-num-active);
+}
+
+.btn-func {
+    background-color: var(--btn-func);
+    color: var(--text-black);
+    font-weight: 500;
+    font-size: 1.45rem;
+}
+
+.btn-func:hover {
+    background-color: #bdbdbd;
+}
+
+.btn-func:active {
+    background-color: var(--btn-func-active);
+}
+
+.btn-op {
+    background-color: var(--btn-op);
+    color: var(--text-white);
+    font-size: 1.95rem;
+    font-weight: 400;
+}
+
+.btn-op:hover {
+    background-color: #ffb340;
+}
+
+.btn-op:active {
+    background-color: var(--btn-op-active);
+}
+
+.btn-op.active {
+    background-color: var(--text-white);
+    color: var(--btn-op);
+}
+
+.btn-zero {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    border-radius: 999px;
+    justify-content: flex-start;
+    padding-left: 28px;
+}
+
+.brand-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #555555;
+    font-weight: 500;
+}
+
+.brand-footer span {
+    color: var(--btn-op);
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    body {
+        background: var(--bg-calc);
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .calculator {
+        max-width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 20px 18px 24px;
+    }
+
+    .display-container {
+        flex: 1;
+        padding-bottom: 24px;
+    }
+
+    .display {
+        font-size: 4.6rem;
+    }
+
+    .keypad {
+        gap: 14px;
+    }
+
+    .btn {
+        font-size: 1.9rem;
+    }
+
+    .btn-zero {
+        padding-left: 32px;
+    }
+}
+
+@media (max-width: 350px) {
+    .keypad {
+        gap: 10px;
+    }
+
+    .btn {
+        font-size: 1.5rem;
+    }
+
+    .display {
+        font-size: 3.4rem;
+    }
+}

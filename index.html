@@ -1,32 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Basic Calculator</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Functional Calc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<center>
-    <h1>Simple Calculator</h1>
-    <br><br>
+    <main class="calculator">
+        <div class="display-container">
+            <div class="expression" id="expression"></div>
+            <div class="display" id="display">0</div>
+        </div>
 
-    <input type="number" id="num1" placeholder="First number">
-    <br><br>
+        <div class="keypad">
+            <button class="btn btn-func" data-action="clear" id="clear-btn">AC</button>
+            <button class="btn btn-func" data-action="sign">+/-</button>
+            <button class="btn btn-func" data-action="percent">%</button>
+            <button class="btn btn-op" data-operator="/">÷</button>
 
-    <input type="number" id="num2" placeholder="Second number">
-    <br><br>
+            <button class="btn btn-num" data-number="7">7</button>
+            <button class="btn btn-num" data-number="8">8</button>
+            <button class="btn btn-num" data-number="9">9</button>
+            <button class="btn btn-op" data-operator="*">×</button>
 
-    <button onclick="add()">Add (+)</button>
-    <button onclick="subtract()">Subtract (-)</button>
-    <button onclick="multiply()">Multiply (*)</button>
-    <button onclick="divide()">Divide (/)</button>
+            <button class="btn btn-num" data-number="4">4</button>
+            <button class="btn btn-num" data-number="5">5</button>
+            <button class="btn btn-num" data-number="6">6</button>
+            <button class="btn btn-op" data-operator="-">−</button>
 
-    <h3>Result: <span id="result">0</span></h3>
-<br>
-    <footer>
-        <p>SIMPLE CALCULATOR IS CREATED BY:</p>
-        <p><b><q>BASIM</q></b></p>
-    </footer>
+            <button class="btn btn-num" data-number="1">1</button>
+            <button class="btn btn-num" data-number="2">2</button>
+            <button class="btn btn-num" data-number="3">3</button>
+            <button class="btn btn-op" data-operator="+">+</button>
+
+            <button class="btn btn-num btn-zero" data-number="0">0</button>
+            <button class="btn btn-num" data-number=".">.</button>
+            <button class="btn btn-op" data-action="equals">=</button>
+        </div>
+
+        <footer class="brand-footer">
+            CREATED BY <span>BASIM</span>
+        </footer>
+    </main>
 
     <script src="script.js"></script>
-</center>    
 </body>
 </html>
